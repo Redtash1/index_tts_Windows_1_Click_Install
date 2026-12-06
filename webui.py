@@ -115,6 +115,10 @@ def gen_single(emo_control_method,prompt, text,
                emo_text,emo_random,
                max_text_tokens_per_segment=120,
                 *args, progress=gr.Progress()):
+    if not prompt:
+        raise gr.Error(i18n("Select a speaker reference audio before generating speech."))
+    if not text or not text.strip():
+        raise gr.Error(i18n("Enter the text to synthesize."))
     output_path = None
     if not output_path:
         output_path = os.path.join("outputs", f"spk_{int(time.time())}.wav")
